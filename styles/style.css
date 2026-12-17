@@ -1,5 +1,242 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  color: var(--text);
+  font: 18px/1.3 "IBM Plex mono",monospace;
+  background: var(--bg) var(--image) center/cover fixed;
+}
+
+.decorated-zone {
+  position: relative;
+  display: grid;
+  min-height: 668px;
+  height: 100vh;
+  padding: var(--padding);
+  color: var(--heading);
+}
+
+.decorated-zone::before,.decorated-zone::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 25px;
+}
+
+.decorated-zone::before {
+  top: var(--padding);
+  right: var(--padding);
+  border-top: 1px solid;
+  border-right: 1px solid;
+}
+
+.decorated-zone::after {
+  bottom: var(--padding);
+  left: var(--padding);
+  border-left: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.header {
+  grid-template-rows: 1fr min-content 1fr;
+  align-items: center;
+}
+
+.rec {
+  position: absolute;
+  top: var(--padding);
+  right: calc(var(--padding) + 9px);
+  display: var(--rec);
+  align-items: center;
+  gap: 10px;
+}
+
+.rec::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 4px 2px currentColor;
+}
+
+.header__theme-menu {
+  justify-self: end;
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  padding: 1px 13px 3px;
+  border: 1px solid transparent;
+  line-height: 1;
+  text-transform: lowercase;
+  background: transparent;
+  cursor: pointer;
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--hover);
+}
+
+.header__theme-menu-button:focus,a:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-bottom-color: currentColor;
+}
+
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none;
+}
+
+.page-title {
+  color: var(--title);
+  font-size: clamp(7.25rem, .5625rem + 28.5333vw, 9.8125rem);
+  line-height: .825;
+  text-shadow: 4px 4px 0 var(--accent);
+}
+
+.title-decor {
+  color: #000028;
+  font-weight: 700;
+  background: var(--accent);
+}
+
+.header__description {
+  justify-self: end;
+}
+
+.content {
+  display: grid;
+  gap: calc(var(--gap) + 10px);
+  padding: var(--gap) var(--padding);
+}
+
+.section,.articles,.gallery,.gallery__grid {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.section h2 {
+  color: var(--heading);
+}
+
+.section h2,.title-decor {
+  font-size: inherit;
+}
+
+.article p {
+  margin-top: 10px;
+}
+
+.article h4 {
+  font-weight: 400;
+}
+
+a {
+  text-decoration: none;
+  text-shadow: 2px 2px var(--accent);
+}
+
+a:hover {
+  border-bottom: 1px solid;
+}
+
+a:focus-visible {
+  outline: 1px solid;
+}
+
+.gallery,.gallery__grid {
+  gap: var(--padding);
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.footer {
+  place-items: center;
+}
+
+.footer .page-title {
+  text-shadow: 2px 2px var(--accent);
+}
+
+@media (width >= 768px) {
+  :root {
+    --padding: 20px;
+    --gap: 60px;
+  }
+
+  .decorated-zone {
+    min-height: 768px;
+  }
+
+  .page-title {
+    font-size: clamp(7.5rem,.5625rem + 14.4531vw,9.8125rem);
+  }
+
+  .header .page-title {
+    margin-left: calc(-1 * var(--padding));
+  }
+
+  .header__description {
+    width: 50%;
+  }
+
+  .content {
+    gap: 80px;
+  }
+
+  .section {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .obstacles .articles {
+    grid-column: 1/-1;
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .gallery__sunset {
+    grid-column: span 2;
+  }
+
+  .gallery__ice-cream,.gallery__tape {
+    grid-row: span 2;
+  }
+
+  .gallery__street {
+    grid-column: span 2;
+  }
+
+}
+@media (width >= 1024px) {
+  .header__theme-menu {
+    place-self: start center;
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+  }
+
+  .section,.obstacles .articles {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .articles {
+    grid-column: span 2;
+  }
+
 }
